@@ -121,73 +121,22 @@
   }
   .section-sub { font-size: 16px; color: var(--gray); max-width: 680px; line-height: 1.7; margin-bottom: 48px; }
 
-  /* ---- CLIENTS ---- */
-  #clients { text-align: center; }
-  #clients .section-sub { margin: 0 auto 48px; }
-
-  .clients-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    text-align: center;
-  }
-  .client-card {
-    background: var(--card-bg);
-    border-radius: 20px;
-    border: 1px solid rgba(0,0,0,0.07);
-    padding: 28px 20px 22px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
+  /* ---- LOGO GRID ---- */
+  .slider-section { padding: 0 40px 60px; max-width: 1200px; margin: 0 auto; }
+  .slider-label { text-align: center; font-size: 13px; font-weight: 700; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+  .logo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .logo-item {
+    width: 130px; height: 130px; border-radius: 22px;
+    background: var(--white); border: 1px solid rgba(0,0,0,0.07);
+    display: flex; align-items: center; justify-content: center; padding: 14px;
     transition: transform 0.2s, box-shadow 0.2s;
-    cursor: default;
   }
-  .client-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 36px rgba(0,0,0,0.09);
-  }
-  .client-img-wrap {
-    width: 110px;
-    height: 110px;
-    border-radius: 20px;
-    overflow: hidden;
-    background: #f5f5f7;
-    border: 1px solid rgba(0,0,0,0.07);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .client-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 8px;
-  }
-  .client-img-wrap .img-placeholder {
-    font-size: 12px;
-    color: #bbb;
-    text-align: center;
-    padding: 8px;
-    line-height: 1.5;
-  }
-  .client-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--black);
-    line-height: 1.3;
-  }
-  .client-niche {
-    display: inline-block;
-    background: var(--blue-light);
-    color: var(--blue);
-    padding: 4px 12px;
-    border-radius: 40px;
-    font-weight: 600;
-    font-size: 11px;
-    letter-spacing: 0.04em;
-  }
+  .logo-item:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.1); }
+  .logo-item img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+  
+  /* Full background for specific logos */
+  .logo-item.full-bg { padding: 0; background: transparent; border: none; }
+  .logo-item.full-bg img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; }
 
   /* ---- SERVICES ---- */
   #services { text-align: center; }
@@ -204,8 +153,23 @@
   .srv-title { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
   .srv-desc { font-size: 14px; color: var(--gray); line-height: 1.6; }
 
+  /* ---- SERVICE SELECTION ---- */
+  .svc-select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .svc-select-card {
+    background: var(--card-bg); border-radius: 22px; padding: 32px 28px;
+    border: 1.5px solid rgba(0,0,0,0.06); cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .svc-select-card:hover {
+    transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    border-color: var(--blue);
+  }
+  .svc-select-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+  .svc-select-title { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+  .svc-select-desc { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 20px; }
+  .svc-select-cta { font-size: 14px; font-weight: 700; color: var(--blue); }
+
   /* ---- CONTACT ---- */
-  #contact { }
   .contact-wrap {
     background: var(--card-bg); border-radius: 32px; padding: 60px; border: 1px solid rgba(0,0,0,0.06);
     display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
@@ -219,7 +183,9 @@
     font-weight: 600; font-size: 15px; transition: all 0.2s;
   }
   .contact-link:hover { background: var(--blue-light); color: var(--blue); }
-  .contact-link .link-icon { font-size: 20px; }
+  .contact-link svg { width: 24px; height: 24px; flex-shrink: 0; }
+
+  /* ---- FORMS ---- */
   .form-title { font-size: 22px; font-weight: 800; margin-bottom: 24px; }
   .form-group { margin-bottom: 16px; }
   .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gray); margin-bottom: 6px; }
@@ -236,64 +202,6 @@
     font-family: 'Inter', sans-serif; transition: all 0.2s;
   }
   .form-submit:hover { background: var(--blue-dark); }
-
-  /* ---- FOOTER ---- */
-  footer {
-    border-top: 1px solid rgba(0,0,0,0.08); padding: 32px 40px;
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 13px; color: var(--gray); max-width: 100%;
-  }
-  footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
-
-  /* ---- RESPONSIVE ---- */
-  @media (max-width: 900px) {
-    nav { padding: 14px 20px; }
-    section { padding: 60px 20px; }
-    .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    .clients-grid { grid-template-columns: repeat(2, 1fr); }
-    .services-grid { grid-template-columns: 1fr; }
-    .contact-wrap { grid-template-columns: 1fr; padding: 32px; gap: 40px; }
-    .hero-cta { flex-direction: column; align-items: center; }
-    footer { flex-direction: column; gap: 12px; text-align: center; }
-    .svc-select-grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 600px) {
-    .nav-right { gap: 8px; }
-    .lang-btn { padding: 6px 10px; font-size: 11px; }
-    .cta-btn { padding: 10px 18px; font-size: 13px; }
-    .stats-grid { grid-template-columns: 1fr 1fr; }
-    .clients-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .client-img-wrap { width: 84px; height: 84px; border-radius: 16px; }
-  }
-
-  /* ---- ANIMATIONS ---- */
-  .fade-up {
-    opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s;
-  }
-  .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-  .success-msg {
-    background: var(--green-bg); color: var(--green); padding: 16px; border-radius: 12px;
-    font-weight: 600; text-align: center; margin-top: 12px; display: none;
-  }
-
-  /* ---- SERVICE SELECTION ---- */
-  .svc-select-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-  }
-  .svc-select-card {
-    background: var(--card-bg); border-radius: 22px; padding: 32px 28px;
-    border: 1.5px solid rgba(0,0,0,0.06); cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-  }
-  .svc-select-card:hover {
-    transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.1);
-    border-color: var(--blue);
-  }
-  .svc-select-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
-  .svc-select-title { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
-  .svc-select-desc { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 20px; }
-  .svc-select-cta { font-size: 14px; font-weight: 700; color: var(--blue); }
 
   /* ---- MODAL ---- */
   .modal-overlay {
@@ -326,21 +234,43 @@
   }
   .modal-service-selected strong { color: var(--blue); }
 
-  /* LOGO GRID (static) */
-  .slider-section { padding: 0 40px 60px; max-width: 1200px; margin: 0 auto; }
-  .slider-label { text-align: center; font-size: 13px; font-weight: 700; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
-  .logo-grid {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid rgba(0,0,0,0.08); padding: 32px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--gray); max-width: 100%;
   }
-  .logo-item {
-    width: 130px; height: 130px; border-radius: 22px;
-    background: var(--white); border: 1px solid rgba(0,0,0,0.07);
-    display: flex; align-items: center; justify-content: center; padding: 14px;
-    transition: transform 0.2s, box-shadow 0.2s;
+  footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+  /* ---- ANIMATIONS ---- */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  .success-msg {
+    background: var(--green-bg); color: var(--green); padding: 16px; border-radius: 12px;
+    font-weight: 600; text-align: center; margin-top: 12px; display: none;
   }
-  .logo-item:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.1); }
-  .logo-item img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
-  @media (max-width: 600px) { .slider-section { padding: 0 16px 40px; } .logo-item { width: 100px; height: 100px; border-radius: 16px; padding: 10px; } }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    section { padding: 60px 20px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; padding: 32px; gap: 40px; }
+    .hero-cta { flex-direction: column; align-items: center; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .svc-select-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-right { gap: 8px; }
+    .lang-btn { padding: 6px 10px; font-size: 11px; }
+    .cta-btn { padding: 10px 18px; font-size: 13px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .slider-section { padding: 0 16px 40px; }
+    .logo-item { width: 100px; height: 100px; border-radius: 16px; padding: 10px; }
+  }
 </style>
 </head>
 <body>
@@ -376,19 +306,19 @@
   </div>
 </section>
 
-<!-- LOGO GRID (static) -->
+<!-- LOGO GRID -->
 <div class="slider-section">
   <div class="slider-label" data-i18n="slider_label">HAMKORLAR VA MIJOZLAR</div>
   <div class="logo-grid">
-      <div class="logo-item"><img src="./img/Adiks.jpg" alt="Adiks" loading="lazy"></div>
-      <div class="logo-item"><img src="./img/antishum.uz.jpg" alt="Antishum.uz" loading="lazy"></div>
-      <div class="logo-item"><img src="./img/dusel_electrical.jpg" alt="Dusel Electrical" loading="lazy"></div>
-      <div class="logo-item"><img src="./img/educo.uz.jpg" alt="Educo.uz" loading="lazy"></div>
-      <div class="logo-item"><img src="./img/Grandfitnes.jpg" alt="Grand Fitness" loading="lazy"></div>
-      <div class="logo-item"><img src="./img/Legoexpressuz.jpg" alt="Lego Express" loading="lazy"></div>
-      <div class="logo-item"><img src="./img/furniglass.jpg" alt="Furniglass" loading="lazy"></div>
-      <div class="logo-item"><img src="./img/legoterminal.jpg" alt="Legoterminal"  loading="lazy"></div>
-      <div class="logo-item"><img src="./img/ideal_tehno.png" alt="Ideal_tehno" loading="lazy"></div>
+    <div class="logo-item"><img src="./img/Adiks.jpg" alt="Adiks" loading="lazy"></div>
+    <div class="logo-item full-bg"><img src="./img/antishum.uz.jpg" alt="Antishum.uz" loading="lazy"></div>
+    <div class="logo-item"><img src="./img/dusel_electrical.jpg" alt="Dusel Electrical" loading="lazy"></div>
+    <div class="logo-item full-bg"><img src="./img/educo.uz.jpg" alt="Educo.uz" loading="lazy"></div>
+    <div class="logo-item"><img src="./img/Grandfitnes.jpg" alt="Grand Fitness" loading="lazy"></div>
+    <div class="logo-item full-bg"><img src="./img/Legoexpressuz.jpg" alt="Lego Express" loading="lazy"></div>
+    <div class="logo-item full-bg"><img src="./img/furniglass.jpg" alt="Furniglass" loading="lazy"></div>
+    <div class="logo-item full-bg"><img src="./img/legoterminal.jpg" alt="Legoterminal" loading="lazy"></div>
+    <div class="logo-item"><img src="./img/ideal_tehno.png" alt="Ideal_tehno" loading="lazy"></div>
   </div>
 </div>
 
@@ -404,13 +334,11 @@
       <div class="stat-label" data-i18n="stat2">Mamnun mijozlar</div>
     </div>
     <div class="stat-card fade-up">
-      <div class="stat-num"><span class="accent">4</span> yil</div>
+      <div class="stat-num"><span class="accent">4</span> <span data-i18n="stat3_year">yil</span></div>
       <div class="stat-label" data-i18n="stat3">+ Digital Marketing Targeting</div>
     </div>
   </div>
 </section>
-
-
 
 <!-- SERVICES -->
 <section id="services">
@@ -522,7 +450,7 @@
       <select id="m-budget">
         <option value="" data-i18n="form_biz_sel">Tanlang...</option>
         <option data-i18n="form_b1">Meta Ads</option>
-        <option data-i18n="form_b2">Google & YAndex Ads<option>
+        <option data-i18n="form_b2">Google & YAndex Ads</option>
         <option data-i18n="form_b3">SMM</option>
         <option data-i18n="form_b4">Website</option>
       </select>
@@ -545,19 +473,27 @@
       <p class="contact-sub fade-up" data-i18n="cont_sub">Birinchi konsultatsiya bepul.</p>
       <div class="contact-links fade-up">
         <a href="https://t.me/fazliddin_ads" class="contact-link" target="_blank">
-          <span class="link-icon">✈</span>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+          </svg>
           <span>Telegram: @fazliddin_ads</span>
         </a>
-        <a href="https://wa.me/996550473776" class="contact-link" target="_blank" style="--link-hover:#25D366;">
-          <span class="link-icon">💬</span>
+        <a href="https://wa.me/996550473776" class="contact-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
           <span>WhatsApp: +996 550 473 776</span>
         </a>
         <a href="tel:+996550473776" class="contact-link">
-          <span class="link-icon">☎</span>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+          </svg>
           <span>+996 550 473 776</span>
         </a>
         <a href="https://instagram.com/fazliddindigital" class="contact-link" target="_blank">
-          <span class="link-icon">◈</span>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 011.25 1.25A1.25 1.25 0 0117.25 8 1.25 1.25 0 0116 6.75a1.25 1.25 0 011.25-1.25M12 7a5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5m0 2a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3z"/>
+          </svg>
           <span>Instagram: @fazliddindigital</span>
         </a>
       </div>
@@ -612,139 +548,214 @@
 <script>
 const i18n = {
   uz: {
-    logo_sub: "Target Mutaxassisi", slider_label: "HAMKORLAR VA MIJOZLAR", nav_cta: "Bog'lanish",
+    logo_sub: "Target Mutaxassisi",
+    slider_label: "HAMKORLAR VA MIJOZLAR",
+    nav_cta: "Bog'lanish",
     hero_badge: "Professional Targetolog",
     hero_h1_1: "Targetga pul sarflabsiz lekin ",
     hero_h1_blue: "mijozlar yo'qmi?",
     hero_h1_2: "Sotuvlar siz o'ylaganidan ko'ra kammi?",
     hero_sub: "Targetni o'z ustalariga topshiring va sifatli mijozlar oqimini qabul qilishga tayyorlaning.",
-    hero_btn1: "Xizmat tanlash", hero_btn2: "Ishlarimni ko'rish",
-    stat1: "Meta Ads Spend boshqarilgan", stat2: "Mamnun mijozlar", stat3: "+ Digital Marketing tajriba",
-    cli_badge: "Bizning mijozlar",
-    cli_h2_1: "Biz bilan ishlagan ",
-    cli_h2_blue: "kompaniyalar",
-    cli_sub: "Har bir mijoz — real natija va uzoq muddatli hamkorlik.",
-    srv_badge: "Xizmatlar", srv_h2: "Nima qila olaman?",
+    hero_btn1: "Xizmat tanlash",
+    stat1: "Meta Ads Spend boshqarilgan",
+    stat2: "Mamnun mijozlar",
+    stat3: "+ Digital Marketing Targeting",
+    stat3_year: "yil",
+    srv_badge: "Xizmatlar",
+    srv_h2: "Nima qila olaman?",
     srv_sub: "Biznesingizning maqsadiga qarab to'liq yoki qisman targetolog xizmati.",
-    srv1_title: "Meta Ads boshqaruvi", srv1_desc: "Facebook va Instagram reklamalarini to'liq sozlash va optimizatsiya.",
-    srv2_title: "Strategiya va audit", srv2_desc: "Mavjud reklama kabinetini tahlil qilish, kamchilik va imkoniyatlarni aniqlash.",
-    srv3_title: "Creative strategiya", srv3_desc: "Biz target kreativ videolorni ssenariysini o'zimiz yozib beramiz",
-    srv4_title: "Piksel & Analytics sozlash", srv4_desc: "Meta Pixel, Conversions API va GA4 orqali to'liq tracking.",
-    srv5_title: "Tunnel qurish", srv5_desc: "Cold → Warm → Hot audience uchun bosqichli funnel.",
-    srv6_title: "Oylik hisobot", srv6_desc: "Xar oyni boshida hisobot topshirib boramiz reklamaga qancha pul ishlatilgani Roas,CPL,CTR.",
-    sel_badge: "Xizmatlar", sel_h2_1: "Qaysi xizmatdan ", sel_h2_blue: "foydalanmoqchisiz?",
+    srv1_title: "Meta Ads boshqaruvi",
+    srv1_desc: "Facebook va Instagram reklamalarini to'liq sozlash va optimizatsiya.",
+    srv2_title: "Strategiya va audit",
+    srv2_desc: "Mavjud reklama kabinetini tahlil qilish, kamchilik va imkoniyatlarni aniqlash.",
+    srv3_title: "Creative strategiya",
+    srv3_desc: "Biz target kreativ videolorni ssenariysini o'zimiz yozib beramiz",
+    srv6_title: "Oylik hisobot",
+    srv6_desc: "Xar oyni boshida hisobot topshirib boramiz reklamaga qancha pul ishlatilgani Roas,CPL,CTR.",
+    sel_badge: "Xizmatlar",
+    sel_h2_1: "Qaysi xizmatdan ",
+    sel_h2_blue: "foydalanmoqchisiz?",
     sel_sub: "Bizda targetdan tashqari boshqa xizmatlar ham mavjud.",
-    svc_t1: "Targeting", svc_d1: "Facebook & Instagram targetli reklama.",
-    svc_t2: "SMM", svc_d2: "Ijtimoiy tarmoqlarni professional boshqarish.",
-    svc_t3: "Yandex & Google Ads", svc_d3: "Qidiruv tizimlari orqali reklama kampaniyalari.",
-    svc_t4: "Digital Marketing", svc_d4: "Kompleks digital strategiya to'liq paket.",
-    svc_t5: "Web Sayt", svc_d5: "Landing page, korporativ sayt yoki internet-do'kon.",
+    svc_t1: "Targeting",
+    svc_d1: "Facebook & Instagram targetli reklama.",
+    svc_t2: "SMM",
+    svc_d2: "Ijtimoiy tarmoqlarni professional boshqarish.",
+    svc_t3: "Yandex & Google Ads",
+    svc_d3: "Qidiruv tizimlari orqali reklama kampaniyalari.",
+    svc_t4: "Digital Marketing",
+    svc_d4: "Kompleks digital strategiya to'liq paket.",
+    svc_t5: "Web Sayt",
+    svc_d5: "Landing page, korporativ sayt yoki internet-do'kon.",
     svc_cta: "Ariza qoldirish →",
-    modal_badge: "Ariza", modal_title: "Ariza qoldirish", modal_selected_lbl: "Tanlangan xizmat:",
-    cont_badge: "Bog'lanish", cont_title: "Loyihangizni muhokama qilaylik",
+    modal_badge: "Ariza",
+    modal_title: "Ariza qoldirish",
+    modal_selected_lbl: "Tanlangan xizmat:",
+    cont_badge: "Bog'lanish",
+    cont_title: "Loyihangizni muhokama qilaylik",
     cont_sub: "Birinchi konsultatsiya bepul. Biznesingizni tahlil qilib, strategiya taklif qilaman.",
-    form_title: "So'rov yuborish", form_name: "Ismingiz", form_phone: "Telefon yoki Telegram",
-    form_biz: "Hizmat turi", form_biz_sel: "Tanlang...",
-    form_biz_1: "E-commerce / Onlayn do'kon", form_biz_2: "Xizmat ko'rsatish",
-    form_biz_3: "Ko'chmas mulk", form_biz_4: "Ta'lim / kurs", form_biz_5: "Boshqa",
+    form_title: "So'rov yuborish",
+    form_name: "Ismingiz",
+    form_phone: "Telefon yoki Telegram",
+    form_biz: "Hizmat turi",
+    form_biz_sel: "Tanlang...",
+    form_biz_1: "E-commerce / Onlayn do'kon",
+    form_biz_2: "Xizmat ko'rsatish",
+    form_biz_3: "Ko'chmas mulk",
+    form_biz_4: "Ta'lim / kurs",
+    form_biz_5: "Boshqa",
     form_budget: "Sizga qaysi servis kerak",
-    form_b1: "Meta Ads", form_b2: "Google & Yandex Ads", form_b3: "Website", form_b4: "SMM",
-    form_msg: "Qo'shimcha ma'lumot (ixtiyoriy)", form_submit: "So'rov yuborish →",
+    form_b1: "Meta Ads",
+    form_b2: "Google & Yandex Ads",
+    form_b3: "Website",
+    form_b4: "SMM",
+    form_msg: "Qo'shimcha ma'lumot (ixtiyoriy)",
+    form_submit: "So'rov yuborish →",
     form_success: "✓ So'rovingiz qabul qilindi! Tez orada bog'lanamiz.",
-    footer_rights: "Barcha huquqlar himoyalangan.", footer_contact: "Telegram:"
+    footer_rights: "Barcha huquqlar himoyalangan.",
+    footer_contact: "Telegram:"
   },
   ky: {
-    logo_sub: "Таргет адиси", slider_label: "Өзбекстанда бүткөрүлгөн долбоорлор", nav_cta: "Байланышуу",
+    logo_sub: "Таргет адиси",
+    slider_label: "Өзбекстанда бүткөрүлгөн долбоорлор",
+    nav_cta: "Байланышуу",
     hero_badge: "Профессионал Таргетолог",
     hero_h1_1: "Жарнамага акча жумшадыңызбы бирок ",
     hero_h1_blue: "кардарлар жокпу?",
     hero_h1_2: "Сатуулар күткөнүңүздөн азбы?",
     hero_sub: "Таргетти чеберлерге тапшырыңыз жана сапаттуу кардарлар агымын кабыл алууга даярдануңуз.",
-    hero_btn1: "Кызмат тандоо", hero_btn2: "Иштеримди көрүү",
-    stat1: "Meta Ads Spend башкарылган", stat2: "Канааттанган кардарлар", stat3: "+ Digital Marketing тажрыйба",
-    cli_badge: "Биздин кардарлар",
-    cli_h2_1: "Биз менен иштеген ",
-    cli_h2_blue: "компаниялар",
-    cli_sub: "Ар бир кардар — реал натыйжа жана узак мөөнөттүү кызматташуу.",
-    srv_badge: "Кызматтар", srv_h2: "Эмне кыла алам?",
+    hero_btn1: "Кызмат тандоо",
+    stat1: "Meta Ads Spend башкарылган",
+    stat2: "Канааттанган кардарлар",
+    stat3: "+ Digital Marketing тажрыйба",
+    stat3_year: "жыл",
+    srv_badge: "Кызматтар",
+    srv_h2: "Эмне кыла алам?",
     srv_sub: "Бизнесиңиздин максатына жараша таргетолог кызматы.",
-    srv1_title: "Meta Ads башкаруу", srv1_desc: "Facebook жана Instagram жарнамаларын толук орнотуу жана оптимизация.",
-    srv2_title: "Стратегия жана аудит", srv2_desc: "Жарнама кабинетин анализдөө, кемчиликтерди аныктоо.",
-    srv3_title: "Креатив стратегия", srv3_desc: "Максаттуу креативдүү видеолордун сценарийин өзүбүз жазабыз",
-    srv4_title: "Пиксел & Аналитика", srv4_desc: "Meta Pixel, Conversions API жана GA4 аркылуу трекинг.",
-    srv5_title: "Фоннел куруу", srv5_desc: "Cold → Warm → Hot аудитория үчүн баскычтама фоннел.",
-    srv6_title: "Айлык отчет", srv6_desc: "Ар бир айдын башында биз ROAS, CPL жана CTR сыяктуу жарнамага канча акча сарпталганын көрсөткөн отчет беребиз.",
-    sel_badge: "Кызматтар", sel_h2_1: "Кайсы кызматты ", sel_h2_blue: "тандайсыз?",
+    srv1_title: "Meta Ads башкаруу",
+    srv1_desc: "Facebook жана Instagram жарнамаларын толук орнотуу жана оптимизация.",
+    srv2_title: "Стратегия жана аудит",
+    srv2_desc: "Жарнама кабинетин анализдөө, кемчиликтерди аныктоо.",
+    srv3_title: "Креатив стратегия",
+    srv3_desc: "Максаттуу креативдүү видеолордун сценарийин өзүбүз жазабыз",
+    srv6_title: "Айлык отчет",
+    srv6_desc: "Ар бир айдын башында биз ROAS, CPL жана CTR сыяктуу жарнамага канча акча сарпталганын көрсөткөн отчет беребиз.",
+    sel_badge: "Кызматтар",
+    sel_h2_1: "Кайсы кызматты ",
+    sel_h2_blue: "тандайсыз?",
     sel_sub: "Бизде таргеттен башка кызматтар да бар. Керектүү кызматты тандап, арыз калтырыңыз.",
-    svc_t1: "Таргетинг", svc_d1: "Facebook & Instagram таргеттик жарнама.",
-    svc_t2: "SMM", svc_d2: "Социалдык тармактарды профессионал башкаруу.",
-    svc_t3: "Yandex & Google Ads", svc_d3: "Издөө системалары аркылуу жарнамалар.",
-    svc_t4: "Digital Marketing", svc_d4: "Комплекстүү digital стратегия толук пакет.",
-    svc_t5: "Веб Сайт", svc_d5: "Landing page, корпоративдик сайт же интернет-дүкөн.",
+    svc_t1: "Таргетинг",
+    svc_d1: "Facebook & Instagram таргеттик жарнама.",
+    svc_t2: "SMM",
+    svc_d2: "Социалдык тармактарды профессионал башкаруу.",
+    svc_t3: "Yandex & Google Ads",
+    svc_d3: "Издөө системалары аркылуу жарнамалар.",
+    svc_t4: "Digital Marketing",
+    svc_d4: "Комплекстүү digital стратегия толук пакет.",
+    svc_t5: "Веб Сайт",
+    svc_d5: "Landing page, корпоративдик сайт же интернет-дүкөн.",
     svc_cta: "Арыз калтыруу →",
-    modal_badge: "Арыз", modal_title: "Арыз калтыруу", modal_selected_lbl: "Тандалган кызмат:",
-    cont_badge: "Байланышуу", cont_title: "Долбооруңузду талкуулайлы",
+    modal_badge: "Арыз",
+    modal_title: "Арыз калтыруу",
+    modal_selected_lbl: "Тандалган кызмат:",
+    cont_badge: "Байланышуу",
+    cont_title: "Долбооруңузду талкуулайлы",
     cont_sub: "Биринчи консультация акысыз. Бизнесиңизди анализдеп, стратегия сунуштайм.",
-    form_title: "Суроо-талап жөнөтүү", form_name: "Атыңыз", form_phone: "Телефон же Telegram",
-    form_biz: "Кызмат түрү", form_biz_sel: "Тандаңыз...",
-    form_biz_1: "E-commerce / Онлайн дүкөн", form_biz_2: "Кызмат көрсөтүү",
-    form_biz_3: "Кыймылсыз мүлк", form_biz_4: "Билим / курс", form_biz_5: "Башка",
+    form_title: "Суроо-талап жөнөтүү",
+    form_name: "Атыңыз",
+    form_phone: "Телефон же Telegram",
+    form_biz: "Кызмат түрү",
+    form_biz_sel: "Тандаңыз...",
+    form_biz_1: "E-commerce / Онлайн дүкөн",
+    form_biz_2: "Кызмат көрсөтүү",
+    form_biz_3: "Кыймылсыз мүлк",
+    form_biz_4: "Билим / курс",
+    form_biz_5: "Башка",
     form_budget: "Сизге кайсы кызмат керек?",
-    form_b1: "Мета Адс", form_b2: "Google & Yandex Адс", form_b3: "Вебсайт", form_b4: "СММ",
-    form_msg: "Кошумча маалымат (милдеттүү эмес)", form_submit: "Суроо-талап жөнөтүү →",
+    form_b1: "Мета Адс",
+    form_b2: "Google & Yandex Адс",
+    form_b3: "Вебсайт",
+    form_b4: "СММ",
+    form_msg: "Кошумча маалымат (милдеттүү эмес)",
+    form_submit: "Суроо-талап жөнөтүү →",
     form_success: "✓ Суроо-талабыңыз кабыл алынды! Жакында байланышабыз.",
-    footer_rights: "Бардык укуктар корголгон.", footer_contact: "Telegram:"
+    footer_rights: "Бардык укуктар корголгон.",
+    footer_contact: "Telegram:"
   },
   ru: {
-    logo_sub: "Специалист по таргету", slider_label: "ПАРТНЁРЫ И КЛИЕНТЫ", nav_cta: "Связаться",
+    logo_sub: "Специалист по таргету",
+    slider_label: "ПАРТНЁРЫ И КЛИЕНТЫ",
+    nav_cta: "Связаться",
     hero_badge: "Профессиональный Таргетолог",
     hero_h1_1: "Тратите деньги на таргет, но ",
     hero_h1_blue: "клиентов нет?",
     hero_h1_2: "Продажи меньше, чем вы ожидали?",
     hero_sub: "Доверьте таргет профессионалам и будьте готовы принимать поток качественных клиентов.",
-    hero_btn1: "Выбрать услугу", hero_btn2: "Смотреть работы",
-    stat1: "Управляемый Meta Ads Spend", stat2: "Довольных клиентов", stat3: "+ Практического опыта",
-    cli_badge: "Наши клиенты",
-    cli_h2_1: "Компании, которые ",
-    cli_h2_blue: "работали с нами",
-    cli_sub: "Каждый клиент — реальный результат и долгосрочное сотрудничество.",
-    srv_badge: "Услуги", srv_h2: "Что я умею?",
+    hero_btn1: "Выбрать услугу",
+    stat1: "Управляемый Meta Ads Spend",
+    stat2: "Довольных клиентов",
+    stat3: "+ Практического опыта",
+    stat3_year: "года",
+    srv_badge: "Услуги",
+    srv_h2: "Что я умею?",
     srv_sub: "Полное или частичное ведение таргетированной рекламы.",
-    srv1_title: "Ведение Meta Ads", srv1_desc: "Полная настройка и оптимизация рекламы Facebook и Instagram.",
-    srv2_title: "Стратегия и аудит", srv2_desc: "Анализ рекламного кабинета, выявление слабых мест.",
-    srv3_title: "Креативная стратегия", srv3_desc: "Брифы для креативов, план A/B тестирования.",
-    srv4_title: "Пиксель & Аналитика", srv4_desc: "Полный трекинг через Meta Pixel, Conversions API и GA4.",
-    srv5_title: "Построение воронки", srv5_desc: "Поэтапная воронка для Cold → Warm → Hot аудитории.",
-    srv6_title: "Ежемесячный отчёт", srv6_desc: "В начале каждого месяца мы предоставляем отчёт: сколько средств было потрачено на рекламу, а также показатели ROAS, CPL и CTR",
-    sel_badge: "Услуги", sel_h2_1: "Какую услугу вы ", sel_h2_blue: "хотите выбрать?",
+    srv1_title: "Ведение Meta Ads",
+    srv1_desc: "Полная настройка и оптимизация рекламы Facebook и Instagram.",
+    srv2_title: "Стратегия и аудит",
+    srv2_desc: "Анализ рекламного кабинета, выявление слабых мест.",
+    srv3_title: "Креативная стратегия",
+    srv3_desc: "Брифы для креативов, план A/B тестирования.",
+    srv6_title: "Ежемесячный отчёт",
+    srv6_desc: "В начале каждого месяца мы предоставляем отчёт: сколько средств было потрачено на рекламу, а также показатели ROAS, CPL и CTR",
+    sel_badge: "Услуги",
+    sel_h2_1: "Какую услугу вы ",
+    sel_h2_blue: "хотите выбрать?",
     sel_sub: "Помимо таргета у нас есть и другие услуги.",
-    svc_t1: "Таргетинг", svc_d1: "Facebook & Instagram таргетированная реклама.",
-    svc_t2: "SMM", svc_d2: "Профессиональное ведение социальных сетей.",
-    svc_t3: "Yandex & Google Ads", svc_d3: "Высококонверсионные кампании в поисковых системах.",
-    svc_t4: "Digital Marketing", svc_d4: "Комплексная digital стратегия полный пакет.",
-    svc_t5: "Веб Сайт", svc_d5: "Лендинг, корпоративный сайт или интернет-магазин.",
+    svc_t1: "Таргетинг",
+    svc_d1: "Facebook & Instagram таргетированная реклама.",
+    svc_t2: "SMM",
+    svc_d2: "Профессиональное ведение социальных сетей.",
+    svc_t3: "Yandex & Google Ads",
+    svc_d3: "Высококонверсионные кампании в поисковых системах.",
+    svc_t4: "Digital Marketing",
+    svc_d4: "Комплексная digital стратегия полный пакет.",
+    svc_t5: "Веб Сайт",
+    svc_d5: "Лендинг, корпоративный сайт или интернет-магазин.",
     svc_cta: "Оставить заявку →",
-    modal_badge: "Заявка", modal_title: "Оставить заявку", modal_selected_lbl: "Выбранная услуга:",
-    cont_badge: "Связаться", cont_title: "Обсудим ваш проект",
+    modal_badge: "Заявка",
+    modal_title: "Оставить заявку",
+    modal_selected_lbl: "Выбранная услуга:",
+    cont_badge: "Связаться",
+    cont_title: "Обсудим ваш проект",
     cont_sub: "Первая консультация бесплатно. Проанализирую ваш бизнес и предложу стратегию.",
-    form_title: "Отправить заявку", form_name: "Ваше имя", form_phone: "Телефон или Telegram",
-    form_biz: "Тип услуги", form_biz_sel: "Выберите...",
-    form_biz_1: "E-commerce / Интернет-магазин", form_biz_2: "Услуги",
-    form_biz_3: "Недвижимость", form_biz_4: "Образование / курс", form_biz_5: "Другое",
+    form_title: "Отправить заявку",
+    form_name: "Ваше имя",
+    form_phone: "Телефон или Telegram",
+    form_biz: "Тип услуги",
+    form_biz_sel: "Выберите...",
+    form_biz_1: "E-commerce / Интернет-магазин",
+    form_biz_2: "Услуги",
+    form_biz_3: "Недвижимость",
+    form_biz_4: "Образование / курс",
+    form_biz_5: "Другое",
     form_budget: "Ежемесячный рекламный бюджет",
-    form_b1: "Мета Адс", form_b2: "Google & Yandex Адс", form_b3: "Вебсайт", form_b4: "СММ",
-    form_msg: "Дополнительная информация (необязательно)", form_submit: "Отправить заявку →",
+    form_b1: "Мета Адс",
+    form_b2: "Google & Yandex Адс",
+    form_b3: "Вебсайт",
+    form_b4: "СММ",
+    form_msg: "Дополнительная информация (необязательно)",
+    form_submit: "Отправить заявку →",
     form_success: "✓ Ваша заявка принята! Скоро свяжемся с вами.",
-    footer_rights: "Все права защищены.", footer_contact: "Telegram:"
+    footer_rights: "Все права защищены.",
+    footer_contact: "Telegram:"
   }
 };
 
 const serviceNames = {
   targeting: { uz: "Targeting", ky: "Таргетинг", ru: "Таргетинг", color: "#EEF4FF" },
-  smm:       { uz: "SMM", ky: "SMM", ru: "SMM", color: "#FFF0F5" },
-  google:    { uz: "Yandex & Google Ads", ky: "Yandex & Google Ads", ru: "Yandex & Google Ads", color: "#FFF8E8" },
-  digital:   { uz: "Digital Marketing", ky: "Digital Marketing", ru: "Digital Marketing", color: "#EDFFF6" },
-  website:   { uz: "Web Sayt", ky: "Веб Сайт", ru: "Веб Сайт", color: "#F0F0FF" }
+  smm: { uz: "SMM", ky: "SMM", ru: "SMM", color: "#FFF0F5" },
+  google: { uz: "Yandex & Google Ads", ky: "Yandex & Google Ads", ru: "Yandex & Google Ads", color: "#FFF8E8" },
+  digital: { uz: "Digital Marketing", ky: "Digital Marketing", ru: "Digital Marketing", color: "#EDFFF6" },
+  website: { uz: "Web Sayt", ky: "Веб Сайт", ru: "Веб Сайт", color: "#F0F0FF" }
 };
 
 let currentLang = 'ky';
@@ -809,13 +820,12 @@ function submitForm() {
   setTimeout(() => { document.getElementById('success-msg').style.display = 'none'; }, 5000);
 }
 
-// Scroll animations
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.1 });
+
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-// Apply Kyrgyz on page load
 document.addEventListener('DOMContentLoaded', function() {
   applyLang('ky');
 });
